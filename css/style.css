@@ -135,8 +135,39 @@ textarea {
   transform: translateY(0);
 }
 
-.floating-cart-btn:hover {
+.floating-cart-btn:hover,
+.floating-cart-bottom-btn:hover {
   background: var(--primary);
+}
+
+/* Floating Middle-Bottom Cart Button on Scroll */
+.floating-cart-bottom-btn {
+  position: fixed;
+  bottom: 1.35rem;
+  left: 50%;
+  z-index: 44;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--text);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 0.65rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(28, 25, 23, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 14px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background var(--transition);
+}
+
+.floating-cart-bottom-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
 }
 
 .navbar-inner {
@@ -1617,6 +1648,12 @@ textarea {
     top: 0.75rem;
     right: 0.75rem;
     padding: 0.55rem 0.9rem;
+    font-size: 0.84rem;
+  }
+
+  .floating-cart-bottom-btn {
+    bottom: calc(4.7rem + env(safe-area-inset-bottom, 0px));
+    padding: 0.55rem 0.95rem;
     font-size: 0.84rem;
   }
 }
