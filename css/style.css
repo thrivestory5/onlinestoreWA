@@ -1460,6 +1460,12 @@ textarea {
 }
 
 /* Responsive */
+@media (max-width: 1024px) {
+  .floating-cart-bottom-btn {
+    bottom: calc(4.85rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 @media (max-width: 920px) {
   .nav-links {
     display: none;
@@ -1652,7 +1658,7 @@ textarea {
   }
 
   .floating-cart-bottom-btn {
-    bottom: calc(4.7rem + env(safe-area-inset-bottom, 0px));
+    bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
     padding: 0.55rem 0.95rem;
     font-size: 0.84rem;
   }
