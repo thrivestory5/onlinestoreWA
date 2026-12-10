@@ -135,8 +135,6 @@ const cartBackdrop = document.getElementById('cartBackdrop');
 const openCartBtn = document.getElementById('openCartBtn');
 const floatingCartBtn = document.getElementById('floatingCartBtn');
 const floatingCartBadge = document.getElementById('floatingCartBadge');
-const floatingCartBottomBtn = document.getElementById('floatingCartBottomBtn');
-const floatingCartBottomBadge = document.getElementById('floatingCartBottomBadge');
 const fabWa = document.getElementById('fabWa');
 const fabWaText = document.getElementById('fabWaText');
 const closeCartBtn = document.getElementById('closeCartBtn');
@@ -358,9 +356,6 @@ function renderCart() {
   cartBadge.textContent = totalQty;
   if (floatingCartBadge) {
     floatingCartBadge.textContent = totalQty;
-  }
-  if (floatingCartBottomBadge) {
-    floatingCartBottomBadge.textContent = totalQty;
   }
   summaryCount.textContent = `${totalQty} item`;
   summaryTotal.textContent = formatRupiah(totalPrice);
@@ -591,19 +586,11 @@ openCartBtn.addEventListener('click', openCart);
 if (floatingCartBtn) {
   floatingCartBtn.addEventListener('click', openCart);
 }
-if (floatingCartBottomBtn) {
-  floatingCartBottomBtn.addEventListener('click', openCart);
-}
 window.addEventListener(
   'scroll',
   () => {
-    const isScrolled = window.scrollY > 90;
-    if (floatingCartBtn) {
-      floatingCartBtn.classList.toggle('visible', isScrolled);
-    }
-    if (floatingCartBottomBtn) {
-      floatingCartBottomBtn.classList.toggle('visible', isScrolled);
-    }
+    if (!floatingCartBtn) return;
+    floatingCartBtn.classList.toggle('visible', window.scrollY > 90);
   },
   { passive: true }
 );
