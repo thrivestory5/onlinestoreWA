@@ -133,6 +133,10 @@ const resetFilterBtn = document.getElementById('resetFilterBtn');
 const cartDrawer = document.getElementById('cartDrawer');
 const cartBackdrop = document.getElementById('cartBackdrop');
 const openCartBtn = document.getElementById('openCartBtn');
+const floatingCartBtn = document.getElementById('floatingCartBtn');
+const floatingCartBadge = document.getElementById('floatingCartBadge');
+const fabWa = document.getElementById('fabWa');
+const fabWaText = document.getElementById('fabWaText');
 const closeCartBtn = document.getElementById('closeCartBtn');
 const browseMenuBtn = document.getElementById('browseMenuBtn');
 const cartBadge = document.getElementById('cartBadge');
@@ -303,13 +307,59 @@ function removeCartItem(index) {
   renderCart();
 }
 
+function updateFloatingWhatsApp(totalQty, totalPrice) {
+  if (!fabWa || !fabWaText) return;
+
+  if (totalQty === 0) {
+    fabWa.classList.remove('has-items');
+    fabWaText.textContent = '';
+    fabWa.setAttribute('aria-label', 'Chat WhatsApp 085780137039');
+    fabWa.setAttribute('title', 'Chat WhatsApp 0857-8013-7039');
+    fabWa.href = buildWhatsAppUrl(
+      'Halo Bandeng Sari, saya ingin memesan olahan ikan bandeng.'
+    );
+    return;
+  }
+
+  const itemsText = state.cart
+    .map(
+      (item, idx) =>
+        `${idx + 1}. ${item.name} (${item.variant}) x${item.qty} = ${formatRupiah(item.price * item.qty)}`
+    )
+    .join('\n');
+
+  const message = [
+    '*KONFIRMASI PESANAN - BANDENG SARI NUSANTARA*',
+    '==================================',
+    itemsText,
+    '----------------------------------',
+    `Jumlah Barang : ${totalQty} item`,
+    `*Total Harga  : ${formatRupiah(totalPrice)}*`,
+    '==================================',
+    'Mohon info ongkir dan konfirmasi pesanan saya ya Admin. Terima kasih!'
+  ].join('\n');
+
+  fabWa.classList.add('has-items');
+  fabWaText.textContent = `Konfirmasi Pesanan (${totalQty} barang • ${formatRupiah(totalPrice)})`;
+  fabWa.setAttribute(
+    'aria-label',
+    `Konfirmasi pesanan ${totalQty} barang total ${formatRupiah(totalPrice)} via WhatsApp`
+  );
+  fabWa.setAttribute('title', 'Klik untuk konfirmasi pesanan via WhatsApp');
+  fabWa.href = buildWhatsAppUrl(message);
+}
+
 function renderCart() {
   const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
   const totalPrice = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
   cartBadge.textContent = totalQty;
+  if (floatingCartBadge) {
+    floatingCartBadge.textContent = totalQty;
+  }
   summaryCount.textContent = `${totalQty} item`;
   summaryTotal.textContent = formatRupiah(totalPrice);
+  updateFloatingWhatsApp(totalQty, totalPrice);
 
   if (state.cart.length === 0) {
     cartItemsEl.innerHTML = '';
@@ -533,6 +583,17 @@ cartItemsEl.addEventListener('click', (e) => {
 });
 
 openCartBtn.addEventListener('click', openCart);
+if (floatingCartBtn) {
+  floatingCartBtn.addEventListener('click', openCart);
+}
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!floatingCartBtn) return;
+    floatingCartBtn.classList.toggle('visible', window.scrollY > 90);
+  },
+  { passive: true }
+);
 closeCartBtn.addEventListener('click', closeCart);
 cartBackdrop.addEventListener('click', closeCart);
 
